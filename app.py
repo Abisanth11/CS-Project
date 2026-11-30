@@ -78,6 +78,18 @@ TEXT = "#edf3f4" if DARK else INK
 SUBTEXT = "#b4c2c6" if DARK else MUTED
 BORDER = "#35464d" if DARK else LINE
 
+# Dark mode: Streamlit's "?" help popups. Black text on the white popup, and a light "?" icon.
+TOOLTIP_DARK_CSS = """
+  [data-testid="stTooltipIcon"], [data-testid="stTooltipHoverTarget"] { color:#edf3f4 !important; opacity:1 !important; }
+  [data-testid="stTooltipIcon"] svg, [data-testid="stTooltipHoverTarget"] svg { color:#edf3f4 !important; fill:currentColor !important; opacity:1 !important; }
+  [data-baseweb="tooltip"], [data-baseweb="tooltip"] > div, [data-testid="stTooltipContent"] { background:#ffffff !important; }
+  [data-testid="stTooltipContent"], [data-testid="stTooltipContent"] * { color:#000000 !important; }
+"""
+if THEME_MODE == "system":
+    TOOLTIP_CSS = "@media (prefers-color-scheme: dark) {" + TOOLTIP_DARK_CSS + "}"
+else:
+    TOOLTIP_CSS = TOOLTIP_DARK_CSS if DARK else ""
+
 st.markdown(
     f"""
     <style>
@@ -211,6 +223,7 @@ st.markdown(
         .stButton > button {{ width:100%; }}
         .metric-value {{ font-size:1.2rem; }}
       }}
+      {TOOLTIP_CSS}
     </style>
     """,
     unsafe_allow_html=True,
