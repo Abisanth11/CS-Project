@@ -851,7 +851,7 @@ def scroll_to_top() -> None:
     """Scroll the parent Streamlit page to its top anchor once after navigation.
 
     The new page is not rendered instantly, so we retry a few times over roughly
-    one second. Retrying stops immediately as soon as the user scrolls, touches
+    two seconds. Retrying stops immediately as soon as the user scrolls, touches
     or presses a key, so it can never fight against manual scrolling.
     """
     components.html(
@@ -884,8 +884,8 @@ def scroll_to_top() -> None:
           };
 
           // A handful of attempts while the new page renders, then stop for good.
-          [0, 50, 150, 300, 600, 1000].forEach((delay) => window.setTimeout(goTop, delay));
-          window.setTimeout(stop, 1100);
+          [0, 50, 150, 300, 600, 1000, 1500, 2000].forEach((delay) => window.setTimeout(goTop, delay));
+          window.setTimeout(stop, 2100);
         })();
         </script>""",
         height=0,
@@ -900,6 +900,8 @@ def main() -> None:
     st.markdown('<div id="hypo-page-top"></div>', unsafe_allow_html=True)
     if "step" not in st.session_state:
         st.session_state["step"] = 1
+        # First launch: the browser can open the page slightly scrolled down, so reset it too.
+        st.session_state["scroll_to_top"] = True
     if st.session_state.pop("scroll_to_top", False):
         scroll_to_top()
     market = get_market_data()
