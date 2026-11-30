@@ -820,39 +820,50 @@ def render_footer(market: dict[str, Any]) -> None:
 
 
 def scroll_to_top() -> None:
-    """Scroll the parent Streamlit page to its top anchor after navigation."""
+    """Scroll the parent Streamlit page to its top anchor once after navigation.
+
+    The new page is not rendered instantly, so we retry a few times over roughly
+    one second. Retrying stops immediately as soon as the user scrolls, touches
+    or presses a key, so it can never fight against manual scrolling.
+    """
     components.html(
         """<script>
         (() => {
-          let attempts = 0;
+          let doc;
+          try { doc = window.parent.document; } catch (_) { return; }
+
+          let stopped = false;
+          const userEvents = ['wheel', 'touchstart', 'mousedown', 'keydown'];
+          const stop = () => {
+            if (stopped) return;
+            stopped = true;
+            userEvents.forEach((ev) => doc.removeEventListener(ev, stop, true));
+          };
+          userEvents.forEach((ev) => doc.addEventListener(ev, stop, true));
+
           const goTop = () => {
+            if (stopped) return;
             try {
-              const doc = window.parent.document;
               const anchor = doc.getElementById('hypo-page-top');
               if (anchor) anchor.scrollIntoView({block: 'start', behavior: 'auto'});
-              const candidates = [
+              [
                 doc.querySelector('[data-testid="stMain"]'),
                 doc.querySelector('[data-testid="stAppViewContainer"]'),
-                doc.querySelector('section.main'),
-                doc.scrollingElement,
-                doc.documentElement,
-                doc.body
-              ].filter(Boolean);
-              candidates.forEach((el) => {
-                try { el.scrollTop = 0; } catch (_) {}
-                try { if (el.scrollTo) el.scrollTo({top: 0, left: 0, behavior: 'auto'}); } catch (_) {}
-              });
-              try { window.parent.scrollTo({top: 0, left: 0, behavior: 'auto'}); } catch (_) {}
-            } catch (_) { /* embedded component sandbox may restrict parent access */ }
-            attempts += 1;
-            if (attempts < 25) window.setTimeout(goTop, 120);
+                doc.querySelector('section.main')
+              ].forEach((el) => { if (el) el.scrollTop = 0; });
+              window.parent.scrollTo({top: 0, left: 0, behavior: 'auto'});
+            } catch (_) { /* parent access may be restricted */ }
           };
-          window.requestAnimationFrame(goTop);
+
+          // A handful of attempts while the new page renders, then stop for good.
+          [0, 50, 150, 300, 600, 1000].forEach((delay) => window.setTimeout(goTop, delay));
+          window.setTimeout(stop, 1100);
         })();
         </script>""",
-        height=1,
+        height=0,
         scrolling=False,
     )
+
 
 def main() -> None:
     if "theme_mode" not in st.session_state:
