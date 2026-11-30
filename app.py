@@ -122,6 +122,16 @@ st.markdown(
         min-height: 3.15rem; font-size: 1.05rem; color: var(--hypo-text);
       }}
       [data-testid="stNumberInput"] input:focus {{ border-color: var(--hypo-navy); box-shadow: 0 0 0 1px var(--hypo-navy); }}
+      /* Input boxes: keep the whole box (not just the inner <input>) on the theme colours, also while focused */
+      [data-testid="stNumberInput"] [data-baseweb="input"], [data-testid="stNumberInput"] [data-baseweb="base-input"],
+      [data-testid="stTextInput"] [data-baseweb="input"], [data-testid="stTextInput"] [data-baseweb="base-input"],
+      [data-testid="stNumberInput"] [data-baseweb="input"]:focus-within, [data-testid="stNumberInput"] [data-baseweb="base-input"]:focus-within,
+      [data-testid="stTextInput"] [data-baseweb="input"]:focus-within, [data-testid="stTextInput"] [data-baseweb="base-input"]:focus-within {{ background: var(--hypo-card) !important; }}
+      [data-testid="stNumberInput"] input, [data-testid="stTextInput"] input,
+      [data-testid="stNumberInput"] input:focus, [data-testid="stTextInput"] input:focus {{ background: var(--hypo-card) !important; color: var(--hypo-text) !important; -webkit-text-fill-color: var(--hypo-text) !important; caret-color: var(--hypo-text); }}
+      [data-testid="stNumberInput"] input:-webkit-autofill, [data-testid="stTextInput"] input:-webkit-autofill {{ -webkit-box-shadow: 0 0 0 100px var(--hypo-card) inset !important; -webkit-text-fill-color: var(--hypo-text) !important; }}
+      [data-testid="stInputInstructions"], [data-testid="InputInstructions"] {{ color: var(--hypo-subtext) !important; }}
+      [data-testid="stNumberInput"] button:hover, [data-testid="stNumberInput"] button:focus {{ background: var(--hypo-line) !important; color: var(--hypo-text) !important; }}
       [data-testid="stRadio"] > div {{ gap: .6rem; }}
       [data-testid="stRadio"] label {{
         border: 1px solid var(--hypo-line); border-radius: 13px; background: var(--hypo-card); color:var(--hypo-text);
