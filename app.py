@@ -141,6 +141,11 @@ st.markdown(
       [data-testid="stRadio"] label p {{ font-weight: 600; margin: 0; }}
       [data-testid="stCheckbox"] label p {{ font-weight: 600; }}
       [data-testid="stExpander"] {{ border: 1px solid var(--hypo-line); border-radius: 12px; background: var(--hypo-card); }}
+      /* Expander header ("Additional details ..."): keep it on the theme colours, also when open, hovered or focused */
+      [data-testid="stExpander"] details, [data-testid="stExpander"] summary, [data-testid="stExpander"] [data-testid="stExpanderDetails"],
+      [data-testid="stExpander"] summary:focus, [data-testid="stExpander"] summary:active, [data-testid="stExpander"] details[open] > summary {{ background: var(--hypo-card) !important; color: var(--hypo-text) !important; }}
+      [data-testid="stExpander"] summary:hover {{ background: var(--hypo-line) !important; }}
+      [data-testid="stExpander"] summary *, [data-testid="stExpander"] summary p, [data-testid="stExpander"] summary span, [data-testid="stExpander"] summary svg {{ color: var(--hypo-text) !important; opacity: 1 !important; }}
       .stButton > button {{
         border-radius: 12px; min-height: 3.1rem; font-weight: 800; letter-spacing: .01em;
         border: 1px solid var(--hypo-navy); transition: transform .12s ease, box-shadow .12s ease;
